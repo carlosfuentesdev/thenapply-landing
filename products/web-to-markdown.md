@@ -67,7 +67,7 @@ govern that subscription.
 ## 6. Support
 
 - Bugs and technical issues:
-  <https://github.com/Karlangas12/web-to-markdown/issues>
+  <https://github.com/carlosfuentesdev/web-to-markdown/issues>
 
 ---
 

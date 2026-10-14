@@ -72,4 +72,4 @@ suscripción del Cliente.
 ## 6. Soporte
 
 - Errores y problemas técnicos:
-  <https://github.com/Karlangas12/web-to-markdown/issues>
+  <https://github.com/carlosfuentesdev/web-to-markdown/issues>

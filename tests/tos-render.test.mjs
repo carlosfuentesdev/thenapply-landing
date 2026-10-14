@@ -140,7 +140,7 @@ describe('separación maestro / anexo de producto (9 de agosto de 2026)', () => 
   it('el maestro ya no incluye el enlace de soporte técnico específico de un producto', () => {
     const pagina = PAGINAS_TOS[0];
     const html = renderizarTos({ markdown: leerFuente(pagina), pagina });
-    assert.doesNotMatch(html, /github\.com\/Karlangas12\/web-to-markdown\/issues/);
+    assert.doesNotMatch(html, /github\.com\/carlosfuentesdev\/web-to-markdown\/issues/);
   });
 
   it('el Anexo trae la cláusula de calidad de salida del Markdown, movida tal cual desde el maestro', () => {
