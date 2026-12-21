@@ -1,249 +1,126 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About — Then Apply</title>
-    <meta name="description" content="Then Apply is a one-person engineering practice run by Carlos Fuentes Navarro: adversarial security audits, technical debt declared with a trigger condition, nothing closed without end-to-end verification.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Then Apply and Carlos Fuentes Navarro</title>
+    <meta name="description" content="Then Apply is the personal open-source project of Carlos Fuentes Navarro, a software engineer in Madrid.">
+    <link rel="canonical" href="https://thenapply.dev/about/">
+    <link rel="alternate" hreflang="en" href="https://thenapply.dev/about/">
+    <link rel="alternate" hreflang="es" href="https://thenapply.dev/acerca-de/">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="alternate" hreflang="en" href="https://thenapply.dev/about">
-    <link rel="alternate" hreflang="es" href="https://thenapply.dev/acerca-de">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f4f3ff', 100: '#ebe9fe', 400: '#a78bfa', 500: '#8b5cf6',
-                            600: '#7c3aed', 700: '#6d28d9', dark: '#08090C', card: '#12141A',
-                            border: '#1E222D'
-                        },
-                        cyanAccent: '#00f2fe',
-                        blueAccent: '#4F7DFC'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
-                    }
-                }
-            }
-        }
-    </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-    <style>
-        body { background-color: #08090C; color: #E2E8F0; font-family: 'Inter', sans-serif; }
-        .gradient-text {
-            background: linear-gradient(135deg, #A78BFA 0%, #4F7DFC 50%, #00F2FE 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .gradient-border {
-            position: relative;
-            background: #12141A;
-            border-radius: 0.75rem;
-        }
-        .gradient-border::before {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: 0.8rem;
-            padding: 1px;
-            background: linear-gradient(135deg, rgba(139,92,246,0.4), rgba(79,125,252,0.1), rgba(0,242,254,0.3));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-        }
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #08090C; }
-        ::-webkit-scrollbar-thumb { background: #1E222D; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #374151; }
-    </style>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Then Apply">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:url" content="https://thenapply.dev/about/">
+    <meta property="og:title" content="About Then Apply and Carlos Fuentes Navarro">
+    <meta property="og:description" content="Then Apply is the personal open-source project of Carlos Fuentes Navarro, a software engineer in Madrid.">
+    <meta property="og:image" content="https://thenapply.dev/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Then Apply: open-source developer tools by Carlos Fuentes Navarro">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/css/site.css">
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+<body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-brand-card">Skip to content</a>
 
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-[#08090C]/80 border-b border-brand-border/60 transition-all duration-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <a href="/" class="flex items-center space-x-3 group min-w-0">
-                <img src="/icon-mark.svg" alt="" width="36" height="36" class="group-hover:scale-105 transition-transform flex-shrink-0">
-                <span class="font-bold text-lg tracking-tight text-white truncate">Then Apply</span>
+    <header class="sticky top-0 z-40 bg-brand-dark/95 border-b border-brand-border">
+        <div class="contenedor w-full min-h-[4rem] flex items-center justify-between gap-x-3">
+            <a href="/" class="flex items-center gap-2 min-h-[2.75rem]">
+                <img src="/icon-mark.svg" alt="" width="32" height="32">
+                <span class="font-bold tracking-tight text-white whitespace-nowrap">Then Apply</span>
             </a>
-            <!--
-              Botón real, no texto con flecha: mismos tokens que el CTA
-              secundario del resto del sitio (bg-brand-card + border-brand-border
-              + hover:bg-brand-border), a la escala de los botones de cabecera
-              (px-4 py-2.5 rounded-lg text-sm font-semibold). El área de click es
-              todo el bloque, no sólo el texto, y con py-2.5 el alto del objetivo
-              queda en ~40px, suficiente para dedo en móvil. En pantallas muy
-              estrechas baja a px-3. Y para que el resultado en movil no dependa
-              de que el texto "quepa por los pelos": el boton lleva flex-shrink-0
-              y el bloque del logo min-w-0 + truncate, asi que si el ancho no
-              alcanza es el wordmark el que se recorta y el boton se ve y se
-              puede pulsar entero. Sin eso, a ~320px la cabecera desbordaba.
-            -->
-            <a href="/" class="inline-flex flex-shrink-0 items-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap text-slate-300 bg-brand-card hover:bg-brand-border hover:text-white border border-brand-border hover:border-brand-500/50 transition-all">
-                <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-                Back to home
-            </a>
+            <nav aria-label="Main" class="flex items-center gap-3 sm:gap-8 text-sm font-medium text-slate-300 whitespace-nowrap">
+                <a href="/#products" class="enlace-menu">Tools</a>
+                <a href="/#examples" class="enlace-menu hidden sm:inline-flex">Examples</a>
+                <a href="/about/" class="enlace-menu">About</a>
+                <a href="https://github.com/carlosfuentesdev" target="_blank" rel="noopener" class="enlace-menu">GitHub</a>
+            </nav>
         </div>
     </header>
 
-    <main class="flex-grow">
-        <!-- Hero -->
-        <section class="relative pt-16 pb-16 md:pt-24 md:pb-20 overflow-hidden">
-            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-600/15 blur-[120px] rounded-full pointer-events-none"></div>
-
-            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-card border border-brand-border text-xs font-mono text-slate-300 mb-8">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    <span class="text-brand-400 font-semibold">ABOUT</span> // who's behind Then Apply
-                </div>
-
-                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
-                    Carlos Fuentes Navarro
-                </h1>
-
-                <p class="max-w-2xl mx-auto text-lg sm:text-xl gradient-text font-semibold leading-relaxed">
-                    A one-person engineering practice run with the discipline of a team: adversarial audits, technical debt documented with an explicit trigger condition, nothing declared &quot;closed&quot; without end-to-end verification.
-                </p>
+    <main id="contenido" class="flex-grow">
+        <section class="contenedor max-w-4xl pt-16 pb-16">
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-6">Carlos Fuentes Navarro</h1>
+            <p class="text-xl text-white leading-relaxed mb-4">I am a software engineer in Madrid. Then Apply is my personal project: four open-source tools that I design, build and maintain.</p>
+            <p class="text-lg text-slate-300 leading-relaxed mb-8">It is not a company and it sells nothing. I use it to work on problems that interest me around web content, APIs and the tools that AI assistants use, and I publish the result so that anyone can read it, use it or improve it.</p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="https://portfolio.thenapply.dev" target="_blank" rel="noopener" class="boton-principal">See my portfolio</a>
+                <a href="https://github.com/carlosfuentesdev" target="_blank" rel="noopener" class="boton-secundario">GitHub</a>
             </div>
         </section>
 
-        <!-- How I work -->
-        <section class="py-16 bg-[#0B0D12] border-y border-brand-border/60">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl font-bold text-white mb-3">How I work</h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="gradient-border p-6">
-                        <h3 class="text-lg font-bold text-white mb-2">Adversarial audits, not self-congratulation.</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">Every piece of code that touches authentication or billing goes through a security review in an independent session — so I'm never the one reviewing my own work.</p>
-                    </div>
-
-                    <div class="gradient-border p-6">
-                        <h3 class="text-lg font-bold text-white mb-2">Technical debt gets declared, not hidden.</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">When something is deferred (a legal review, a storage migration), it gets written down with the reason and the exact condition that triggers resolving it — not a vague promise to &quot;get to it later.&quot;</p>
-                    </div>
-
-                    <div class="gradient-border p-6">
-                        <h3 class="text-lg font-bold text-white mb-2">Verified in production, not on localhost.</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">Nothing gets marked closed until it's confirmed with a real transaction, a real deployment, a real push — not with &quot;it works on my machine.&quot;</p>
-                    </div>
-
-                    <div class="gradient-border p-6">
-                        <h3 class="text-lg font-bold text-white mb-2">One person accountable, zero team excuses.</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">There's no committee to dilute a security decision, no &quot;someone else owns that.&quot; Whatever you see published, I decided it, built it, and verified it myself.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Published assets -->
-        <section class="py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-white mb-3">Published assets</h2>
-            </div>
-
-            <div class="space-y-4">
-                <div class="gradient-border p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <section class="border-t border-brand-border py-16">
+            <div class="contenedor max-w-4xl">
+                <h2 class="text-3xl font-bold text-white mb-8">How I work</h2>
+                <div class="space-y-6">
                     <div>
+                        <h3 class="text-lg font-bold text-white mb-1">Limits are written down</h3>
+                        <p class="text-slate-300 leading-relaxed">The documentation says what each tool does not do. The mcp-shield-proxy README, for example, explains that it is not a sandbox and that its HTTP mode is still in beta.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-1">Security problems are fixed and published</h3>
+                        <p class="text-slate-300 leading-relaxed">Version 0.1.1 of web-to-markdown fixed a vulnerability in 0.1.0 (SSRF) that allowed requests to addresses on an internal network.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-1">Figures can be checked</h3>
+                        <p class="text-slate-300 leading-relaxed">Tests run in public on GitHub, and npm shows which commit each published version was built from.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="border-t border-brand-border py-16">
+            <div class="contenedor max-w-4xl">
+                <h2 class="text-3xl font-bold text-white mb-8">The packages</h2>
+                <div class="space-y-4">
+                    <article class="tarjeta">
                         <h3 class="text-lg font-bold text-white">web-to-markdown</h3>
-                        <p class="text-slate-400 text-sm mt-1">Converts web pages and raw HTML into clean, LLM-ready Markdown.</p>
-                    </div>
-                    <div class="flex items-center gap-4 text-sm font-mono flex-shrink-0">
-                        <a href="https://www.npmjs.com/package/@karlangas12/web-to-markdown" target="_blank" rel="noopener" class="text-brand-400 hover:text-white transition-colors">npm</a>
-                        <a href="https://github.com/carlosfuentesdev/web-to-markdown" target="_blank" rel="noopener" class="text-brand-400 hover:text-white transition-colors">GitHub</a>
-                    </div>
-                </div>
-
-                <div class="gradient-border p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div>
-                        <h3 class="text-lg font-bold text-white">openapi-to-mcp</h3>
-                        <p class="text-slate-400 text-sm mt-1">Turns an OpenAPI 3.x spec into a working MCP server.</p>
-                    </div>
-                    <div class="flex items-center gap-4 text-sm font-mono flex-shrink-0">
-                        <a href="https://www.npmjs.com/package/@karlangas12/openapi-to-mcp" target="_blank" rel="noopener" class="text-brand-400 hover:text-white transition-colors">npm</a>
-                        <a href="https://github.com/carlosfuentesdev/openapi-to-mcp" target="_blank" rel="noopener" class="text-brand-400 hover:text-white transition-colors">GitHub</a>
-                    </div>
-                </div>
-
-                <div class="gradient-border p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div>
+                        <p class="text-slate-300 text-sm leading-relaxed mt-1">Converts a web page or raw HTML into clean Markdown for language models: it removes menus, cookie banners and scripts. It does not run the page’s JavaScript.</p>
+                        <div class="flex gap-x-6">
+                            <a href="https://github.com/carlosfuentesdev/web-to-markdown" target="_blank" rel="noopener" class="enlace-suelto" aria-label="web-to-markdown: GitHub">GitHub</a>
+                            <a href="https://www.npmjs.com/package/@karlangas12/web-to-markdown" target="_blank" rel="noopener" class="enlace-suelto" aria-label="web-to-markdown: npm">npm</a>
+                        </div>
+                    </article>
+                    <article class="tarjeta">
                         <h3 class="text-lg font-bold text-white">mcp-shield-proxy</h3>
-                        <p class="text-slate-400 text-sm mt-1">A local firewall for MCP servers that inspects tool calls and masks secrets.</p>
-                    </div>
-                    <div class="flex items-center gap-4 text-sm font-mono flex-shrink-0">
-                        <a href="https://www.npmjs.com/package/mcp-shield-proxy" target="_blank" rel="noopener" class="text-brand-400 hover:text-white transition-colors">npm</a>
-                        <a href="https://github.com/carlosfuentesdev/mcp-shield-proxy" target="_blank" rel="noopener" class="text-brand-400 hover:text-white transition-colors">GitHub</a>
-                    </div>
-                </div>
-
-                <!--
-                  mcp-auth-kit. Esta lista no hace ninguna afirmación de
-                  provenance / CodeQL / SLSA, así que entra sin excepciones que
-                  documentar: mcp-auth-kit no cumple ninguna de las tres (se
-                  publicó sin `--provenance` y su repo no tiene workflows), y por
-                  eso sigue fuera de esa sección del home y de la fila "verify:"
-                  del hero. Si alguna vez se añade aquí una línea de política de
-                  auditoría, hay que nombrar los paquetes que la cumplen en vez de
-                  decir "todos".
-                -->
-                <div class="gradient-border p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div>
+                        <p class="text-slate-300 text-sm leading-relaxed mt-1">A local proxy that sits between an AI client and an MCP server. It masks credentials and keeps an audit log by default, and blocks the tools you list in its configuration. It is not a sandbox.</p>
+                        <div class="flex gap-x-6">
+                            <a href="https://github.com/carlosfuentesdev/mcp-shield-proxy" target="_blank" rel="noopener" class="enlace-suelto" aria-label="mcp-shield-proxy: GitHub">GitHub</a>
+                            <a href="https://www.npmjs.com/package/mcp-shield-proxy" target="_blank" rel="noopener" class="enlace-suelto" aria-label="mcp-shield-proxy: npm">npm</a>
+                        </div>
+                    </article>
+                    <article class="tarjeta">
+                        <h3 class="text-lg font-bold text-white">openapi-to-mcp</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mt-1">Turns an OpenAPI 3.x specification into an MCP server: each endpoint becomes a tool whose input is validated against the specification.</p>
+                        <div class="flex gap-x-6">
+                            <a href="https://github.com/carlosfuentesdev/openapi-to-mcp" target="_blank" rel="noopener" class="enlace-suelto" aria-label="openapi-to-mcp: GitHub">GitHub</a>
+                            <a href="https://www.npmjs.com/package/@karlangas12/openapi-to-mcp" target="_blank" rel="noopener" class="enlace-suelto" aria-label="openapi-to-mcp: npm">npm</a>
+                        </div>
+                    </article>
+                    <article class="tarjeta">
                         <h3 class="text-lg font-bold text-white">mcp-auth-kit</h3>
-                        <p class="text-slate-400 text-sm mt-1">Wraps an MCP client's OAuth provider and fixes four token-lifecycle bugs still open in real clients.</p>
-                    </div>
-                    <div class="flex items-center gap-4 text-sm font-mono flex-shrink-0">
-                        <a href="https://www.npmjs.com/package/@karlangas12/mcp-auth-kit" target="_blank" rel="noopener" class="text-brand-400 hover:text-white transition-colors">npm</a>
-                        <a href="https://github.com/carlosfuentesdev/mcp-auth-kit" target="_blank" rel="noopener" class="text-brand-400 hover:text-white transition-colors">GitHub</a>
-                    </div>
+                        <p class="text-slate-300 text-sm leading-relaxed mt-1">A wrapper for the OAuth provider of the official MCP SDK. It refreshes tokens before they expire, can retry client registration and normalises the resource address.</p>
+                        <div class="flex gap-x-6">
+                            <a href="https://github.com/carlosfuentesdev/mcp-auth-kit" target="_blank" rel="noopener" class="enlace-suelto" aria-label="mcp-auth-kit: GitHub">GitHub</a>
+                            <a href="https://www.npmjs.com/package/@karlangas12/mcp-auth-kit" target="_blank" rel="noopener" class="enlace-suelto" aria-label="mcp-auth-kit: npm">npm</a>
+                        </div>
+                    </article>
                 </div>
-            </div>
-
-            <div class="text-center mt-10">
-                <a href="https://github.com/carlosfuentesdev" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors">
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    github.com/carlosfuentesdev
-                </a>
-            </div>
-        </section>
-
-        <!-- Subordinate footer callout -->
-        <section class="pb-20 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="rounded-xl border border-brand-border bg-brand-card/40 p-5 text-center">
-                <p class="text-sm text-slate-400">
-                    Looking for my profile as an engineer?
-                    <a href="https://portfolio.thenapply.dev" target="_blank" rel="noopener" class="text-brand-400 hover:text-white transition-colors underline decoration-brand-700 ml-1">portfolio.thenapply.dev</a>
-                </p>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-[#050608] border-t border-brand-border/80 py-12 text-slate-400 text-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex items-center space-x-3">
-                <img src="/icon-mark.svg" alt="" width="28" height="28">
-                <span class="font-bold text-white tracking-tight">Then Apply</span>
-                <span class="text-xs text-slate-500 font-mono">© 2026 Then Apply.</span>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-6 text-xs text-slate-400 font-mono">
-                <a href="/about" class="hover:text-white transition-colors">About</a>
-                <a href="/acerca-de" class="hover:text-white transition-colors">Acerca de (ES)</a>
-                <a href="/terms" class="hover:text-white transition-colors">Terms</a>
-                <a href="/terminos" class="hover:text-white transition-colors">Términos (ES)</a>
-                <a href="mailto:carlosfu.invers@gmail.com" class="hover:text-white transition-colors">Contact: carlosfu.invers@gmail.com</a>
+    <footer class="border-t border-brand-border py-10 text-sm text-slate-400">
+        <div class="contenedor flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <p>A personal open-source project by Carlos Fuentes Navarro</p>
+            <div class="flex flex-wrap gap-x-6">
+                <a href="https://portfolio.thenapply.dev" target="_blank" rel="noopener" class="enlace-menu">Portfolio</a>
+                <a href="/legal/" class="enlace-menu">Legal and privacy</a>
+                <!--email_off--><a href="mailto:carlosfu.03@gmail.com" class="enlace-menu">carlosfu.03@gmail.com</a><!--/email_off-->
+                <a href="/acerca-de/" hreflang="es" lang="es" class="enlace-menu">Español</a>
             </div>
         </div>
     </footer>
