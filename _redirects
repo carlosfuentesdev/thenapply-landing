@@ -1,2 +1,8 @@
 /mcp-auth-kit/ /#products 301
 /mcp-auth-kit /#products 301
+/web-to-markdown/status /web-to-markdown/ 301
+/web-to-markdown/status/ /web-to-markdown/ 301
+/terms /legal/ 301
+/terms/* /legal/ 301
+/terminos /aviso-legal/ 301
+/terminos/* /aviso-legal/ 301
