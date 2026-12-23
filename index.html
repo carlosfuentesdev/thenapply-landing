@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Then Apply: open-source developer tools by Carlos Fuentes Navarro</title>
-    <meta name="description" content="Four small TypeScript packages for web content, APIs and MCP servers. A personal project, free and MIT-licensed.">
+    <meta name="description" content="Five small packages in TypeScript and Python for web content, APIs, MCP servers and personal data. A personal project, free and MIT-licensed.">
     <link rel="canonical" href="https://thenapply.dev/">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -13,7 +13,7 @@
     <meta property="og:locale" content="en_GB">
     <meta property="og:url" content="https://thenapply.dev/">
     <meta property="og:title" content="Then Apply: open-source developer tools by Carlos Fuentes Navarro">
-    <meta property="og:description" content="Four small TypeScript packages for web content, APIs and MCP servers. A personal project, free and MIT-licensed.">
+    <meta property="og:description" content="Five small packages in TypeScript and Python for web content, APIs, MCP servers and personal data. A personal project, free and MIT-licensed.">
     <meta property="og:image" content="https://thenapply.dev/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -45,9 +45,9 @@
             <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-4">Then Apply</h1>
             <p class="text-xl sm:text-2xl gradient-text font-semibold mb-6">Open-source developer tools by Carlos Fuentes Navarro</p>
             <p class="max-w-2xl text-lg text-slate-300 leading-relaxed mb-8">
-                Four small TypeScript packages for working with web content, APIs and MCP
-                servers. Then Apply is my personal project, not a company. Everything here is
-                free and MIT-licensed.
+                Five small packages in TypeScript and Python for working with web content, APIs,
+                MCP servers and personal data. Then Apply is my personal project, not a company.
+                Everything here is free and MIT-licensed.
             </p>
             <div class="flex flex-col sm:flex-row gap-4">
                 <a href="#products" class="boton-principal">See the tools</a>
@@ -57,7 +57,7 @@
 
         <section id="products" class="border-t border-brand-border py-16">
             <div class="contenedor">
-                <h2 class="text-3xl font-bold text-white mb-8">The four packages</h2>
+                <h2 class="text-3xl font-bold text-white mb-8">The five packages</h2>
                 <div class="grid md:grid-cols-2 gap-6">
                     <article class="tarjeta flex flex-col min-w-0">
                         <p class="text-xs font-mono text-slate-400">CLI and library · MIT</p>
@@ -107,6 +107,16 @@
                             <a href="https://www.npmjs.com/package/@karlangas12/mcp-auth-kit" target="_blank" rel="noopener" class="enlace-suelto" aria-label="mcp-auth-kit on npm">npm</a>
                         </div>
                     </article>
+                    <article class="tarjeta flex flex-col min-w-0 md:col-span-2">
+                        <p class="text-xs font-mono text-slate-400">Python package with a C++ core, CLI and library · MIT</p>
+                        <h3 class="text-xl font-bold text-white mt-1 mb-3">spanish-pii</h3>
+                        <p class="max-w-2xl text-slate-300 text-sm leading-relaxed mb-4 flex-grow">Finds Spanish personal identifiers (ID numbers, IBANs, Social Security numbers, phones and more) in CSV, Parquet and text files, checks their control digits and replaces them with keyed codes. The same identifier gets the same code in every file, so tables can still be joined. It does not detect names, and the result is still personal data under the GDPR.</p>
+                        <p class="codigo-linea">pip install spanish-pii</p>
+                        <div class="flex flex-wrap gap-x-6 mt-3">
+                            <a href="https://github.com/carlosfuentesdev/spanish-pii" target="_blank" rel="noopener" class="enlace-suelto" aria-label="spanish-pii on GitHub">GitHub</a>
+                            <a href="https://pypi.org/project/spanish-pii/" target="_blank" rel="noopener" class="enlace-suelto" aria-label="spanish-pii on PyPI">PyPI</a>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -130,11 +140,12 @@
             <div class="contenedor">
                 <h2 class="text-3xl font-bold text-white mb-3">Examples</h2>
                 <p class="text-slate-300 max-w-2xl mb-8">The outputs were copied from running the published version of each package.</p>
-                <div role="tablist" aria-label="Examples by package" hidden class="grid grid-cols-2 sm:flex gap-2 border-b border-brand-border">
+                <div role="tablist" aria-label="Examples by package" hidden class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 border-b border-brand-border">
                     <button type="button" role="tab" id="tab-markdown" aria-controls="panel-markdown" aria-selected="true" class="min-h-[2.75rem] px-3 rounded-t-lg font-mono text-xs font-semibold text-slate-400 hover:text-white">web-to-markdown</button>
                     <button type="button" role="tab" id="tab-shield" aria-controls="panel-shield" aria-selected="false" class="min-h-[2.75rem] px-3 rounded-t-lg font-mono text-xs font-semibold text-slate-400 hover:text-white">mcp-shield-proxy</button>
                     <button type="button" role="tab" id="tab-openapi" aria-controls="panel-openapi" aria-selected="false" class="min-h-[2.75rem] px-3 rounded-t-lg font-mono text-xs font-semibold text-slate-400 hover:text-white">openapi-to-mcp</button>
                     <button type="button" role="tab" id="tab-auth" aria-controls="panel-auth" aria-selected="false" class="min-h-[2.75rem] px-3 rounded-t-lg font-mono text-xs font-semibold text-slate-400 hover:text-white">mcp-auth-kit</button>
+                    <button type="button" role="tab" id="tab-pii" aria-controls="panel-pii" aria-selected="false" class="min-h-[2.75rem] px-3 rounded-t-lg font-mono text-xs font-semibold text-slate-400 hover:text-white">spanish-pii</button>
                 </div>
                 <div role="tabpanel" id="panel-markdown" aria-labelledby="tab-markdown" class="pt-6 pb-2">
                     <div class="grid lg:grid-cols-2 gap-6">
@@ -255,6 +266,35 @@ const transport = new StreamableHTTPClientTransport(url, {
                     </div>
                     <p class="text-sm text-slate-400 mt-3">Usage example: this package is a library, so there is no output to show.</p>
                 </div>
+                <div role="tabpanel" id="panel-pii" aria-labelledby="tab-pii" class="pt-6 pb-2">
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <figure class="min-w-0">
+                            <figcaption class="text-xs font-mono text-slate-400 mb-2">Two tables that share a customer</figcaption>
+                            <pre class="codigo" tabindex="0"># customers.csv
+id,dni,notes
+1,12345678Z,call 612 345 678
+2,87654321X,order 20261223
+
+# orders.csv
+order,customer
+A-1,12345678-z
+A-2,87654321X</pre>
+                        </figure>
+                        <figure class="min-w-0">
+                            <figcaption class="text-xs font-mono text-slate-400 mb-2">After spanish-pii pseudonymize, with the same key</figcaption>
+                            <pre class="codigo" tabindex="0"># customers.out.csv
+id,dni,notes
+1,&lt;DNI_lgeedckkffpdbndh&gt;,call &lt;PHONE_ahjgakpcalbpkfeh&gt;
+2,&lt;DNI_kdjfafoonidcikbg&gt;,order 20261223
+
+# orders.out.csv
+order,customer
+A-1,&lt;DNI_lgeedckkffpdbndh&gt;
+A-2,&lt;DNI_kdjfafoonidcikbg&gt;</pre>
+                        </figure>
+                    </div>
+                    <p class="text-sm text-slate-400 mt-3">Made-up data. The customer of order A-1 is written differently in each table and still gets the same code. The order number 20261223 is left alone.</p>
+                </div>
             </div>
         </section>
 
@@ -265,7 +305,7 @@ const transport = new StreamableHTTPClientTransport(url, {
                     <div class="tarjeta">
                         <h3 class="text-lg font-bold text-white mb-2">Tests before every release</h3>
                         <p class="text-slate-300 text-sm leading-relaxed">
-                            The four packages have 478 automated tests in total (December 2026).
+                            The five packages have 614 automated tests in total (December 2026).
                             Tests and a strict type check run on every push, and a release stops if
                             either fails. The repositories also use CodeQL to look for security
                             problems. The results are public in the Actions tab of each one.
@@ -274,10 +314,12 @@ const transport = new StreamableHTTPClientTransport(url, {
                     <div class="tarjeta">
                         <h3 class="text-lg font-bold text-white mb-2">Verifiable origin</h3>
                         <p class="text-slate-300 text-sm leading-relaxed">
-                            All four are published with
-                            <a href="https://docs.npmjs.com/generating-provenance-statements" target="_blank" rel="noopener" class="enlace">npm provenance</a>,
-                            a signed record that links each published version to the commit and the
-                            workflow that built it. You can check it on each package’s npm page.
+                            The four TypeScript packages are published with
+                            <a href="https://docs.npmjs.com/generating-provenance-statements" target="_blank" rel="noopener" class="enlace">npm provenance</a>
+                            and spanish-pii with
+                            <a href="https://docs.pypi.org/attestations/" target="_blank" rel="noopener" class="enlace">PyPI attestations</a>:
+                            signed records that link each published version to the repository and the
+                            workflow that built it. You can check them on each package’s page.
                         </p>
                     </div>
                 </div>

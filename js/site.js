@@ -1,5 +1,5 @@
 // Pestañas de la portada (patrón "tabs" de WAI-ARIA). Sin JavaScript, los
-// cuatro ejemplos se ven seguidos y la barra de pestañas queda oculta.
+// ejemplos se ven seguidos y la barra de pestañas queda oculta.
 const barra = document.querySelector('[role="tablist"]');
 
 if (barra) {
