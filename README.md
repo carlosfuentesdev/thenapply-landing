@@ -8,14 +8,15 @@ Los paquetes tienen su propio repositorio:
 [web-to-markdown](https://github.com/carlosfuentesdev/web-to-markdown),
 [mcp-shield-proxy](https://github.com/carlosfuentesdev/mcp-shield-proxy),
 [openapi-to-mcp](https://github.com/carlosfuentesdev/openapi-to-mcp),
-[mcp-auth-kit](https://github.com/carlosfuentesdev/mcp-auth-kit) y
-[spanish-pii](https://github.com/carlosfuentesdev/spanish-pii).
+[mcp-auth-kit](https://github.com/carlosfuentesdev/mcp-auth-kit),
+[spanish-pii](https://github.com/carlosfuentesdev/spanish-pii) y
+[pgpreview](https://github.com/carlosfuentesdev/pgpreview).
 
 ## Estructura
 
 | Ruta | Contenido |
 | --- | --- |
-| `index.html` | Portada, con los cinco paquetes y ejemplos |
+| `index.html` | Portada, con los seis paquetes y ejemplos |
 | `web-to-markdown/` | Detalle de web-to-markdown |
 | `about/`, `acerca-de/` | Quién está detrás, en inglés y español |
 | `legal/`, `aviso-legal/` | Aviso legal y privacidad, en inglés y español |
