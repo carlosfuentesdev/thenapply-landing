@@ -71,6 +71,12 @@ for (const [ruta, fichero] of Object.entries(PAGINAS)) {
       assert.doesNotMatch(html, /(?:src|rel="stylesheet" href)="https?:/);
     });
 
+    it('protege de Cloudflare todo lo que parece un correo', () => {
+      // Cloudflare cambia por «[email protected]» cualquier texto así, también «paquete@v0.1.1».
+      const sinProteger = html.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, '');
+      assert.doesNotMatch(sinProteger, /[\w.+-]+@[\w-]+\.\w/);
+    });
+
     it('sus clases propias están en la hoja compilada', () => {
       // Si falla, falta ejecutar `npm run build:css`.
       const sinEjemplos = html.replace(/<pre[^>]*>[\s\S]*?<\/pre>/g, '');
